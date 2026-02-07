@@ -1,299 +1,73 @@
-/* General */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
 body {
-    background-color: #fff;
-    color: #333;
-    line-height: 1.6;
-}
-
-/* Navigation */
-nav {
+    background-color: #1a1a2e;
+    color: white;
+    font-family: Arial, sans-serif;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 5%;
-    border-bottom: 2px solid #ccc;
-    background: #fff;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.logo-circle {
-    background-color: #FFD700;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
     justify-content: center;
-    font-weight: bold;
-    font-size: 14px;
+    padding-top: 50px;
 }
 
-.nav-links {
-    list-style: none;
+.container {
+    width: 90%;
+    max-width: 600px;
+    background: #16213e;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+h1 { text-align: center; }
+
+form {
     display: flex;
     gap: 10px;
+    margin-bottom: 20px;
 }
 
-.nav-links li a {
-    text-decoration: none;
-    color: #333;
-    padding: 8px 15px;
-    border: 1px solid #333;
-    border-radius: 4px;
-    transition: 0.3s;
-    font-size: 14px;
+input {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    background: #0f3460;
+    color: white;
 }
 
-.nav-links li a:hover {
-    background-color: #333;
-    color: #fff;
-}
+#todo-input { flex-grow: 2; }
 
-/* Mobile Menu Toggle */
-.menu-toggle {
-    display: none;
-    flex-direction: column;
+button {
     cursor: pointer;
-}
-.bar {
-    height: 3px;
-    width: 25px;
-    background-color: #333;
-    margin: 3px 0;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    color: white;
+    font-weight: bold;
 }
 
-/* Hero Section */
-header {
-    padding: 40px 5%;
+#add-btn { background: #4e4eff; width: 40px; }
+#filter-btn { background: #533483; }
+#delete-all-btn { background: #e94560; }
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    border-bottom: 1px solid #4e4eff;
+    padding: 10px;
     text-align: left;
 }
 
-h1 {
-    font-size: 2rem;
-    margin-bottom: 10px;
-}
-
-.subtitle {
-    font-size: 0.9rem;
-    margin-bottom: 40px;
-}
-
-.banner-placeholder {
-    width: 100%;
-    height: 300px;
-    background-color: #fff;
-    border: 1px solid #ddd;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #333;
-    font-size: 1.2rem;
-    /* Simulate the image look */
-    background-image: url('https://placehold.co/1366x578/white/black?text=1366x578');
-    background-size: cover;
-    background-position: center;
-}
-
-.section-divider {
-    border: 0;
-    border-top: 2px solid #ccc;
-    margin: 0;
-}
-
-/* Our Profile Section */
-#profile {
-    padding: 40px 5%;
-}
-
-.profile-container {
-    display: flex;
-    gap: 30px;
-    margin-top: 20px;
-}
-
-.profile-banner img {
-    width: 100%;
-    max-width: 400px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-}
-
-.profile-info {
-    flex: 1;
-}
-
-.profile-info h3 {
-    margin-top: 15px;
-    margin-bottom: 5px;
-}
-
-/* Headquarters Section */
-#headquarters {
-    padding: 40px 5%;
-}
-
-.hq-container {
-    display: flex;
-    justify-content: space-around;
-    margin-top: 40px;
-    flex-wrap: wrap;
-}
-
-.hq-item {
-    text-align: center;
-    margin: 10px;
-}
-
-.hq-circle {
-    width: 120px;
-    height: 120px;
-    border: 1px solid #333;
-    border-radius: 50%;
-    margin-bottom: 10px;
-    background-color: #fff;
-}
-
-/* Message Us Section */
-#message-us {
-    padding: 40px 5%;
-    margin-bottom: 40px;
-}
-
-.form-container {
-    display: flex;
-    gap: 50px;
-    margin-top: 20px;
-}
-
-/* Form Styles */
-form {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.form-group {
-    display: flex;
-    align-items: center;
-}
-
-.form-group label {
-    width: 120px;
-    font-weight: bold;
-    font-size: 0.9rem;
-}
-
-.form-group input[type="text"],
-.form-group input[type="date"],
-.form-group textarea {
-    flex: 1;
-    padding: 8px;
-    border: 1px solid #999;
-    border-radius: 4px;
-}
-
-.form-group textarea {
-    height: 100px;
-    resize: vertical;
-}
-
-.radio-group {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-}
-
-.submit-btn {
-    margin-top: 10px;
+td {
     padding: 10px;
-    background-color: #e0e0e0;
-    border: 1px solid #999;
-    cursor: pointer;
-    font-weight: bold;
-    width: 100%;
-    border-radius: 4px;
+    border-bottom: 1px solid #2d4059;
 }
 
-.submit-btn:hover {
-    background-color: #d0d0d0;
-}
-
-/* Output Box Styles */
-.output-box {
-    flex: 1;
-    border: 1px solid #333;
-    padding: 20px;
-    height: fit-content;
-    min-height: 200px;
-}
-
-/* Footer */
-footer {
-    text-align: right;
-    padding: 20px 5%;
-    font-size: 0.8rem;
-    border-top: 2px solid #ccc;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    /* Navbar */
-    .nav-links {
-        display: none; 
-        width: 100%;
-        text-align: center;
-        flex-direction: column;
-        padding-top: 10px;
-    }
-    
-    nav {
-        flex-wrap: wrap;
-    }
-    
-    .menu-toggle {
-        display: flex;
-    }
-
-    /* Stack Profile Section */
-    .profile-container {
-        flex-direction: column;
-    }
-
-    .profile-banner img {
-        max-width: 100%;
-    }
-
-    /* Stack Form Section */
-    .form-container {
-        flex-direction: column;
-    }
-
-    .form-group {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .form-group label {
-        width: 100%;
-        margin-bottom: 5px;
-    }
-    
-    .form-group input, .form-group textarea {
-        width: 100%;
-    }
-    
-    .hq-container {
-        justify-content: center;
-        gap: 20px;
-    }
-}
+.empty-msg { text-align: center; color: #888; }
+.completed { text-decoration: line-through; color: #4ecca3; }

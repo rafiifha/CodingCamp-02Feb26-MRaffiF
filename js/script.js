@@ -1,64 +1,92 @@
-function replaceName() {
-    let name = prompt("Please enter your name:", "Harfi");
-    if (!name) name = "Guest";
-    document.getElementById("name-span").innerText = name;
-}
+const todoForm = document.getElementById('todo-form');
+const todoInput = document.getElementById('todo-input');
+const dateInput = document.getElementById('date-input');
+const todoList = document.getElementById('todo-list');
+const filterBtn = document.getElementById('filter-btn');
+const deleteAllBtn = document.getElementById('delete-all-btn');
 
-function validateForm(event) {
-    event.preventDefault();
+let todos = [];
+let currentFilter = 'all'; // Pilihan: 'all', 'pending', 'done'
 
-    const name = document.forms["message-form"]["name"].value;
-    const dob = document.forms["message-form"]["dob"].value;
-    const gender = document.forms["message-form"]["gender"].value;
-    const message = document.forms["message-form"]["message"].value;
+// Fungsi Render List dengan Filter
+function renderTodos() {
+    todoList.innerHTML = '';
+    
+    // Logika Filtering
+    const filteredTodos = todos.filter(todo => {
+        if (currentFilter === 'pending') return !todo.completed;
+        if (currentFilter === 'done') return todo.completed;
+        return true; // 'all'
+    });
 
-    if (name === "" || dob === "" || gender === "" || message === "") {
-        alert("Please fill in all fields.");
-        return false;
+    if (filteredTodos.length === 0) {
+        todoList.innerHTML = `<tr><td colspan="4" class="empty-msg">No ${currentFilter} tasks found</td></tr>`;
+        return;
     }
 
-    // Logic Time
-    const now = new Date();
-    
-    const options = { 
-        weekday: 'short', 
-        year: 'numeric', 
-        month: 'short', 
-        day: 'numeric', 
-        hour: '2-digit', 
-        minute: '2-digit', 
-        second: '2-digit',
-        timeZone: 'Asia/Jakarta', 
-        timeZoneName: 'short' 
-    };
-    
-    const timeString = now.toLocaleString('en-GB', options); 
-    
-    document.getElementById("current-time").innerText = timeString;
-
-    // Set Values to Output Box
-    document.getElementById("result-name").innerText = name;
-    document.getElementById("result-dob").innerText = dob;
-    document.getElementById("result-gender").innerText = gender;
-    document.getElementById("result-message").innerText = message;
-
-    return false;
+    filteredTodos.forEach((todo) => {
+        // Cari index asli di array 'todos' untuk keperluan delete/toggle
+        const originalIndex = todos.indexOf(todo);
+        
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td class="${todo.completed ? 'completed' : ''}">${todo.task}</td>
+            <td>${todo.date}</td>
+            <td>${todo.completed ? 'Done' : 'Pending'}</td>
+            <td>
+                <button onclick="toggleStatus(${originalIndex})" style="background:#4ecca3">✔</button>
+                <button onclick="deleteTodo(${originalIndex})" style="background:#e94560">🗑</button>
+            </td>
+        `;
+        todoList.appendChild(tr);
+    });
 }
 
-document.addEventListener('DOMContentLoaded', function() {
-    replaceName();
+// Logika Tombol Filter (Toggle: All -> Pending -> Done)
+filterBtn.addEventListener('click', () => {
+    if (currentFilter === 'all') {
+        currentFilter = 'pending';
+    } else if (currentFilter === 'pending') {
+        currentFilter = 'done';
+    } else {
+        currentFilter = 'all';
+    }
     
-    const form = document.getElementById("message-form");
-    form.addEventListener("submit", validateForm);
-    
-    const mobileMenu = document.getElementById('mobile-menu');
-    const navLinks = document.querySelector('.nav-links');
-    
-    mobileMenu.addEventListener('click', () => {
-        if (navLinks.style.display === "flex") {
-            navLinks.style.display = "none";
-        } else {
-            navLinks.style.display = "flex";
-        }
-    });
+    filterBtn.innerText = `FILTER: ${currentFilter.toUpperCase()}`;
+    renderTodos();
 });
+
+// Tambah To-Do
+todoForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const newTodo = {
+        task: todoInput.value,
+        date: dateInput.value,
+        completed: false
+    };
+    todos.push(newTodo);
+    todoForm.reset();
+    renderTodos();
+});
+
+// Hapus Satu
+function deleteTodo(index) {
+    todos.splice(index, 1);
+    renderTodos();
+}
+
+// Selesaikan Status
+function toggleStatus(index) {
+    todos[index].completed = !todos[index].completed;
+    renderTodos();
+}
+
+// Hapus Semua
+deleteAllBtn.addEventListener('click', () => {
+    if (confirm("Delete all tasks?")) {
+        todos = [];
+        renderTodos();
+    }
+});
+
+renderTodos();
